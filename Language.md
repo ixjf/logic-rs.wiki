@@ -54,13 +54,13 @@ Hence, parentheses are mandatory around PL complex statements (except logical ne
 7. An universal quantifier statement is symbolized by the symbol '∀' (upside-down 'A'). It is followed by a predicate, either simple or compound.
 
 ## Rules of Relational Predicate Logic (all rules of PPL apply)
-1. Property predicates are extended to two-place, three-place, etc. predicates. Predicates are renamed to 'relations' (although the name 'predicate' also stands), as they assert that a relationship holds between n relata. The degree of the predicate is n, the number of relata, hence relations are symbolized as 'A<sup>n</sup>', 'B<sup>n</sup>', and so on. Any other rule that applies to property predicates also applies to relations.
+1. Simple predicates are extended to two-place, three-place, etc. predicates. Predicates are renamed to 'relations' (although the name 'predicate' also stands), as they assert that a relationship holds between n relata. The degree of the predicate is n, the number of relata, hence relations are symbolized as 'A<sup>n</sup>', 'B<sup>n</sup>', and so on. Any other rule that applies to property predicates also applies to relations.
 
 2. The order in which the tokens of singular term types appear in predicates is always interpreted from left-to-right.
 
 3. A variable is symbolized by a single lower case letter from 'x' to 'z', and can be subscripted as well, as in 'x<sub>1</sub>', 'y<sub>2</sub>', etc. They can only appear in quantifier statements.
 
-4. In a quantifier statement, a predicate can bind to both singular terms and to variables. It can bind only to variables, and it can bind to both variables and singular terms simultaneously, although it cannot bind only to singular terms as 5. will explain.
+4. In a quantifier statement, a predicate can bind to both singular terms and to variables. It can bind only to variables, and it can bind to both variables and singular terms simultaneously, although it cannot bind only to singular terms or to nothing at all as 4 and 5. will explain.
 
 4. When a variable is bound to a quantifier, implicit binding to a predicate does not occur, i.e. if 'P<sup>1</sup>' is a predicate of degree one, '(∀x)(P<sup>1</sup>)' is an ill-formed formula. In this example, it may make sense to assume that the variable should bind to the predicate, however, were this predicate to be of degree two or higher, questions would be raised (should the variable bind to the predicate or is it a mistake? in which position should the variable bind?), so the parser should not attempt to do this.
 
