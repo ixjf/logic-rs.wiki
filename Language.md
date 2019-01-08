@@ -1,11 +1,3 @@
-**This is WIP.**
-
-- [x] Make sure ABNF syntax is correct
-- [x] Clean up
-- [ ] Add ASCII equivalents to keywords
-- [x] Operator precedence?
-- [x] Make sure I've got all the rules from the book
-
 - Relational Predicate Logic builds upon Property Predicate Logic, and that in turn builds upon Propositional Logic, without backwards incompatibility other than a few minor conventions, hence the parser should drop those to be compatible with all three types of logic.
 
 - Grammar, terminology, and semantics all come from the book "Meaning and Argument: An Introduction To Logic Through Language", with the exception of a few conventions, e.g. the ones mentioned above and the other ones mentioned below. Semantics are not discussed here since they are not modified from this book and are not specific to this book either.
