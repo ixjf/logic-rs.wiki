@@ -19,7 +19,7 @@
               //
           }
 
-          pub fn conclusion() -> Vec<Statement> {
+          pub fn conclusion() -> Statement {
               //
           }
 
