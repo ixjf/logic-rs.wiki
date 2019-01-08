@@ -6,7 +6,7 @@
 
       impl StatementSet {
           pub fn is_consistent() -> bool {
-              //
+              // defined in a separate trait?
           }
 
           pub fn statements() -> Vec<Statement> {
@@ -25,6 +25,7 @@
 
           pub fn is_valid() -> bool {
               // implements truth tree method
+              // defined in a separate trait?
           }
       }
 
@@ -33,7 +34,7 @@
       pub type Degree = u64;
 
       pub enum Predicate {
-          Relation(Name, Degree),
+          Relation(Name, Degree, Option<Vec<Term>>), // may have terms bound to it (singular terms & variables, or just variables, or nothing at all) if used in quantifier statement
           Conjunction(Box<Predicate>, Box<Predicate>),
           Negation(Box<Predicate>),
           Disjunction(Box<Predicate>, Box<Predicate>),
@@ -47,7 +48,7 @@
 
       pub enum Statement {
           Simple(Name),
-          SingularStatement(Box<Predicate>, SomeList<Term>), // Predicate is always a Relation of degree 1
+          SingularStatement(Box<Predicate>, Vec<Term>), // Predicate is always a Relation of degree 1
           ExistentialQuantifier(Option<Term>, Box<Predicate>), // Term is always a variable
           UniversalQuantifier(Option<Term>, Box<Predicate>), // Term is always a Variable
           LogicalConjunction(Box<Statement>, Box<Statement>),
