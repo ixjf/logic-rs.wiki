@@ -1,5 +1,7 @@
 * It must be possible to implement the truth tree method on the parser's result
 * The result must be a high-level representation of the input
+
+View of the public API:
  
       pub struct StatementSet;
       pub struct Argument;
@@ -69,3 +71,18 @@
               InputKind::StatementSet(StatementSet {})
           }
       }
+
+The parser shall be divided into three components:
+- InputStream
+- Lexer
+- Parser
+
+InputStream must be able to:
+- read Unicode characters one by one
+- peek at, at the very least, the next character
+
+Lexer will:
+- (following ABNF grammar) check for valid tokens and store them in a list
+
+Parser will:
+- read the lexer's result and check the actual syntax, creating the AST meanwhile
