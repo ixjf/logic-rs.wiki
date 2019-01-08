@@ -60,10 +60,12 @@ Hence, parentheses are mandatory around PL complex statements (except logical ne
 
 3. A variable is symbolized by a single lower case letter from 'x' to 'z', and can be subscripted as well, as in 'x<sub>1</sub>', 'y<sub>2</sub>', etc. They can only appear in quantifier statements.
 
-4. In a quantifier statement, a predicate can bind to both singular terms and to variables. It can bind only to variables, and it can bind to both variables and singular terms simultaneously, although it cannot bind only to singular terms or to nothing at all as 4 and 5. will explain.
+The following three rules cannot be enforced via the ABNF grammar.
 
-4. When a variable is bound to a quantifier, implicit binding to a predicate does not occur, i.e. if 'P<sup>1</sup>' is a predicate of degree one, '(∀x)(P<sup>1</sup>)' is an ill-formed formula. In this example, it may make sense to assume that the variable should bind to the predicate, however, were this predicate to be of degree two or higher, questions would be raised (should the variable bind to the predicate or is it a mistake? in which position should the variable bind?), so the parser should not attempt to do this.
+4. In a quantifier statement, a predicate can bind to both singular terms and to variables. It can bind only to variables, and it can bind to both variables and singular terms simultaneously, although it cannot bind only to singular terms or to nothing at all as 5. and 6. will explain.
 
-5. (In a quantifier statement, predicates which do not bind to variables are not allowed, i.e. something like '(∀x)(P<sup>1</sup>a)' is not allowed because 'P<sup>1</sup>a' is a statement, not a predicate. Since a predicate cannot be composed of statements, it is invalid syntax to use such as the subject for a quantifier.) <- This follows from the other rules, I just wanted to make it explicit.
+5. When a variable is bound to a quantifier, implicit binding to a predicate does not occur, i.e. if 'P<sup>1</sup>' is a predicate of degree one, '(∀x)(P<sup>1</sup>)' is an ill-formed formula. In this example, it may make sense to assume that the variable should bind to the predicate, however, were this predicate to be of degree two or higher, questions would be raised (should the variable bind to the predicate or is it a mistake? in which position should the variable bind?), so the parser should not attempt to do this.
+
+6. (In a quantifier statement, predicates which do not bind to variables are not allowed, i.e. something like '(∀x)(P<sup>1</sup>a)' is not allowed because 'P<sup>1</sup>a' is a statement, not a predicate. Since a predicate cannot be composed of statements, it is invalid syntax to use such as the subject for a quantifier.) <- This follows from the other rules, I just wanted to make it explicit.
 
 This is the syntax for RPL for now.
