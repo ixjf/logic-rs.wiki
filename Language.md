@@ -1,6 +1,6 @@
 **This is WIP.**
 
-- [ ] Make sure ABNF syntax is correct
+- [x] Make sure ABNF syntax is correct
 - [x] Clean up
 - [ ] Add ASCII equivalents to keywords
 - [x] Operator precedence?
