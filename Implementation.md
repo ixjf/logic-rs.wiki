@@ -85,4 +85,4 @@ Lexer will:
 - (following ABNF grammar) check for valid tokens and store them in a list
 
 Parser will:
-- read the lexer's result and check the actual syntax, creating the AST meanwhile
+- (following ABNF grammar) read the lexer's result and check the actual syntax, creating the AST meanwhile
