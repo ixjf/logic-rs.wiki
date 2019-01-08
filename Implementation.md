@@ -33,13 +33,23 @@
        pub type Degree = u64;
 
        pub enum Predicate {
-           Simple(Name, Degree, List<Name>),
-           Conjunction(Tuple<Name, Name>, )
+           Relation(Name, Degree),
+           Conjunction(Predicate, Predicate),
+           Negation(Predicate),
+           Disjunction(Predicate, Predicate),
+           Conditional(Predicate, Predicate)
+       }
+
+       pub enum Term {
+           SingularTerm(Name),
+           Variable(Name)
        }
 
        pub enum Statement {
            Simple { name: Name },
-           SingularStatement { predicate: Predicate, terms: SomeList<SingularTerm> },
+           SingularStatement { predicate: Predicate, terms: SomeList<Term> }, // Predicate is always a Relation of degree 1
+           ExistentialQuantifier(Option<Term>, Predicate), // Term is always a variable
+           UniversalQuantifier(Option<Term>, Predicate), // Term is always a Variable
            LogicalConjunction(Statement, Statement),
            LogicalNegation(Statement),
            LogicalDisjunction(Statement, Statement),
