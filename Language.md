@@ -25,7 +25,7 @@ Here are listed all the rules adopted from the book that are necessary to write 
 5. Groupers, or parentheses, are symbolized by the symbols '(' (opening) and ')' (closing), with either a statement or a predicate within, and their function is to specify precedence and/or scope.
 
 ## Rules of Propositional Logic
-1. A simple statement is symbolized by a single capital block letter from the alphabet ('A', 'B', 'C', 'D' ... 'Z'), with the option of adding a subscript to them, as in 'A<sub>1</sub>', 'A<sub>2</sub>' ... 'A<sub>n</sub>'. Only positive integers are allowed as subscripts. Leading zeros are not allowed.
+1. A simple statement is symbolized by a single capital block letter from the alphabet ('A', 'B', 'C', 'D' ... 'Z'), with the option of adding a subscript to them, either in Unicode, as in 'A<sub>1</sub>', 'A<sub>2</sub>' ... 'A<sub>n</sub>', or in ASCII, as in 'A1', 'A2', 'An'. Only positive integers are allowed as subscripts. Leading zeros are not allowed.
 
 2. A logical conjunction is symbolized by the symbol '&' (the ampersand). It takes two conjuncts, one on each side of the symbol, which must both be statements.
 
@@ -34,31 +34,31 @@ Here are listed all the rules adopted from the book that are necessary to write 
 8. A statement can have only one main connective (a main connective is such connective that has the widest scope in the statement; connectives are the tokens that represent each complex statement). An exception for the need to use groupers is made in the book for statements that consist purely of logical conjunctions or purely of logical disjunctions, since no ambiguity is introduced, however, I'll not relax this rule here for simplicity sake. 
 Hence, parentheses are mandatory around PL complex statements (except logical negations). There is no reason to allow parentheses to be omitted if in pretty much all cases it results in ambiguity.
 
-9. A logical disjunction is symbolized by the symbol '∨' (the vel; kind of incorrectly called wedge throughout the book?). It takes two conjuncts, one on each side of the symbol, which must both be statements.
+9. A logical disjunction is symbolized in Unicode by the symbol '∨' (the vel; kind of incorrectly called wedge throughout the book?) or in ASCII by the symbol '+'. It takes two conjuncts, one on each side of the symbol, which must both be statements.
 
-10. A logical conditional is symbolized by the symbol '⊃' (the horseshoe). It takes two conjuncts, one on each side of the symbol, which must both be statements.
+10. A logical conditional is symbolized in Unicode by the symbol '⊃' (the horseshoe) or in ASCII by the symbol '->'. It takes two conjuncts, one on each side of the symbol, which must both be statements.
 
 ## Rules of Property Predicate Logic (all rules of PL apply)
-1. A singular term is symbolized by a single lower case letter from the alphabet ('a', 'b', 'c' ... 'w'). As with statement letters, singular terms can be subscripted as well, as in 'a<sub>1</sub>'. 'x', 'y', and 'z' are reserved for use as variables in RPL.
+1. A singular term is symbolized by a single lower case letter from the alphabet ('a', 'b', 'c' ... 'w'). As with statement letters, singular terms can be subscripted as well, both in Unicode and ASCII, as in 'a<sub>1</sub>' (Unicode), or 'a1' (ASCII). 'x', 'y', and 'z' are reserved for use as variables in RPL.
 
-2. Property predicates are symbolized by capital letters superscripted with the numeral '1' (the degree of the predicate), as in 'A<sup>1</sup>', 'B<sup>1</sup>', 'C<sup>1</sup>' ... 'Z<sup>1</sup>'. These can also be subscripted, as in 'A<sub>1</sub><sup>1</sup>', 'A<sub>2</sub><sup>1</sup>', 'B<sub>n</sub><sup>1</sup>'. All tokens of a predicate must be consistent regarding its degree (i.e. if predicate 'A<sup>1</sup>' appears in one statement, 'A<sup>2</sup>' cannot appear in another. 'A' either has degree one or two, not both.
+2. Property predicates are symbolized by capital letters superscripted with the numeral '1' (the degree of the predicate), as in 'A<sup>1</sup>', 'B<sup>1</sup>', 'C<sup>1</sup>',...,'Z<sup>1</sup>', or in ASCII, as in 'A^1', 'B^1', 'C^1',..., 'Z^1'. These can also be subscripted, as in 'A<sub>1</sub><sup>1</sup>', 'A<sub>2</sub><sup>1</sup>', 'B<sub>n</sub><sup>1</sup>', or in ASCII, as in 'A1^1', 'A2^1', 'Bn^1'. All tokens of a predicate must be consistent regarding its degree (i.e. if predicate 'A<sup>1</sup>' appears in one statement, 'A<sup>2</sup>' cannot appear in another. 'A' either has degree one or two, not both.
 
 3. Property predicates can be followed by a single token of a singular term type, without any spaces between them, as in 'A<sup>1</sup>b', where 'A<sup>1</sup>' is a property predicate and 'b' is a token of a singular term type, forming singular subject-predicate statements.
 
-4. Predicates can be either simple or compound. A simple predicate is simply a property predicate. A compound predicate is composed of property predicates joined together by one or more of the four connectives from PL: '&', '~', '∨', and '⊃', as in '(P<sup>1</sup> & M<sup>1</sup>)'. Compound predicates can only appear as the subject of quantifiers. Because the four connectives from PL only worked with statements, it begs for 5. Parentheses are mandatory around compound predicates. There is no reason to allow parentheses to be omitted if it results in ambiguity.
+4. Predicates can be either simple or compound. A simple predicate is simply a property predicate. A compound predicate is composed of property predicates joined together by one or more of the four connectives from PL: '&', '~', '∨', and '⊃' (or their ASCII alternatives), as in '(P<sup>1</sup> & M<sup>1</sup>)'. Compound predicates can only appear as the subject of quantifiers. Because the four connectives from PL only worked with statements, it begs for 5. Parentheses are mandatory around compound predicates. There is no reason to allow parentheses to be omitted if it results in ambiguity.
 
-5. When any one of the four connectives from PL ('&', '~', '∨', and '⊃') are used in the case specified in 4. (forming a compound predicate), the resulting expression is not a statement but a predicate, and hence, holds no truth-value. The meaning of the connective holds only when considered in a quantifier statement.
+5. When any one of the four connectives from PL ('&', '~', '∨', and '⊃', or any of their ASCII alternatives) are used in the case specified in 4. (forming a compound predicate), the resulting expression is not a statement but a predicate, and hence, holds no truth-value. The meaning of the connective holds only when considered in a quantifier statement.
 
-6. An existential quantifier statement is symbolized by the symbol '∃' (backwards 'E'). It is followed by a predicate, either simple or compound.
+6. An existential quantifier statement is symbolized by the symbol '∃' (backwards 'E') in Unicode, or by the identifier 'EXISTS>' in ASCII. It is followed by a predicate, either simple or compound.
 
-7. An universal quantifier statement is symbolized by the symbol '∀' (upside-down 'A'). It is followed by a predicate, either simple or compound.
+7. An universal quantifier statement is symbolized by the symbol '∀' (upside-down 'A') in Unicode, or by the identifier 'EVERY>' in ASCII. It is followed by a predicate, either simple or compound.
 
 ## Rules of Relational Predicate Logic (all rules of PPL apply)
 1. Simple predicates are extended to two-place, three-place, etc. predicates. Predicates are renamed to 'relations' (although the name 'predicate' also stands), as they assert that a relationship holds between n relata. The degree of the predicate is n, the number of relata, hence relations are symbolized as 'A<sup>n</sup>', 'B<sup>n</sup>', and so on. Any other rule that applies to property predicates also applies to relations.
 
 2. The order in which the tokens of singular term types appear in predicates is always interpreted from left-to-right.
 
-3. A variable is symbolized by a single lower case letter from 'x' to 'z', and can be subscripted as well, as in 'x<sub>1</sub>', 'y<sub>2</sub>', etc. They can only appear in quantifier statements.
+3. A variable is symbolized by a single lower case letter from 'x' to 'z', and can be subscripted as well, in Unicode as 'x<sub>1</sub>', 'y<sub>2</sub>', etc., and in ASCII as 'x1', 'y2'. They can only appear in quantifier statements.
 
 The following three rules cannot be enforced via the ABNF grammar.
 
