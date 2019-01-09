@@ -45,11 +45,11 @@ Hence, parentheses are mandatory around PL complex statements (except logical ne
 
 5. Singular subject-predicate statements are a kind of simple statement.
 
-6. Predicates can be either simple or compound. A simple predicate is simply a property predicate. A compound predicate is composed of property predicates joined together by one or more of the four connectives from PL: '&', '~', '∨', and '⊃', as in '(P<sup>1</sup> & M<sup>1</sup>)'. Because the four connectives from PL only worked with statements, it begs for 5. Parentheses are mandatory around compound predicates. There is no reason to allow parentheses to be omitted if it results in ambiguity.
+6. Predicates can be either simple or compound. A simple predicate is simply a property predicate. A compound predicate is composed of property predicates joined together by one or more of the four connectives from PL: '&', '~', '∨', and '⊃', as in '(P<sup>1</sup> & M<sup>1</sup>)'. Because the four connectives from PL only worked with statements, it begs for 8. Parentheses are mandatory around compound predicates. There is no reason to allow parentheses to be omitted if it results in ambiguity.
 
 7. Both simple predicates with terms attached and compound predicates are well-formed formulas.
 
-8. When any one of the four connectives from PL ('&', '~', '∨', and '⊃') are used in the case specified in 4. (forming a compound predicate), the resulting expression is not a statement but a predicate, and hence, holds no truth-value. The meaning of the connective holds only when considered in a quantifier statement.
+8. When any one of the four connectives from PL ('&', '~', '∨', and '⊃') are used in the case specified in 6. (forming a compound predicate), the resulting expression is not a statement but a predicate, and hence, holds no truth-value. The meaning of the connective holds only when considered in a quantifier statement.
 
 9. An existential quantifier statement is a kind of statement which is symbolized by the symbol '∃' (backwards 'E'), followed by a predicate, either simple or compound.
 
