@@ -22,7 +22,7 @@ The following four rules are based off the book but not fully from it:
 
 3. A well-formed expression is any character or string of characters with a well-defined meaning, e.g. a statement or a connective.
 
-4. The instantiation of a symbol is itself.
+4. The instantiation of a symbol is the symbol itself.
 ##
 5. Groupers are used to specify precedence/scope. They are symbolized by the tokens '(' (opening) and ')' (closing), and a well-formed formula sits in between them. Groupers are optional whenever it is not specified that groupers are required.
 
@@ -64,19 +64,15 @@ Hence, parentheses are mandatory around PL complex statements (except logical ne
 
 10. An universal quantifier statement is symbolized by the symbol '∀' (upside-down 'A'), followed by a predicate, either simple or compound.
 
-## Rules of Relational Predicate Logic (all rules of PPL apply)
-1. Simple predicates are extended to two-place, three-place, etc. predicates. Predicates are renamed to 'relations' (although the name 'predicate' also stands), as they assert that a relationship holds between n relata. The degree of the predicate is n, the number of relata, hence relations are symbolized as 'A<sup>n</sup><...>', 'B<sup>n</sup><...>', and so on, where <...> are singular terms and/or variables. Any other rule that applies to property predicates also applies to relations. It follows that if predicate 'A<sup>1</sup>' appears in one statement, 'A<sup>2</sup>' cannot appear anywhere else, since 'A' either is an instantiation of a predicate of degree one, or an instantiation of a predicate of degree two.
+## Relational Predicate Logic Grammar (all rules of PPL apply except where explicitly said otherwise)
+1. Simple predicates are extended to two-place, three-place, etc. predicates. Predicates are renamed to 'relations' (although the name 'predicate' also applies), as they assert that a relationship holds between some number of relata. The degree of the predicate is the number of relata between which the relationship holds, hence relations are symbolized as 'A<sup>n</sup>', 'B<sup>n</sup>', and so on. Any other rule that applies to property predicates also applies to relations. The degree of a predicate does not serve as a factor of distinction between types. If predicate 'A<sup>1</sup>' appears in one statement, 'A<sup>2</sup>' cannot appear anywhere else, since 'A' either is an instantiation of a predicate of degree one, or an instantiation of a predicate of degree two.
 
-2. The order in which the tokens of singular term types appear in predicates is always interpreted from left-to-right.
+2. The set of tokens of terms that appear attached to predicates is always interpreted in the same order.
 
-3. A variable is symbolized by a single lower case letter from 'x' to 'z', and can be subscripted as well, in Unicode as 'x<sub>1</sub>', 'y<sub>2</sub>', etc., and in ASCII as 'x1', 'y2'. They can only appear in quantifier statements.
+3. A variable is symbolized by a single lower case letter from 'x' to 'z', and can be subscripted as well, as in 'x<sub>1</sub>', 'y<sub>2</sub>', etc.
 
-The following three rules cannot be enforced via the ABNF grammar.
+4. Variables are terms.
 
-4. In a quantifier statement, a predicate can bind to both singular terms and to variables. It can bind only to variables, and it can bind to both variables and singular terms simultaneously, although it cannot bind only to singular terms or to nothing at all as 5. and 6. will explain.
-
-5. When a variable is bound to a quantifier, implicit binding to a predicate does not occur, i.e. if 'P<sup>1</sup>' is a predicate of degree one, '(∀x)(P<sup>1</sup>)' is an ill-formed formula. In this example, it may make sense to assume that the variable should bind to the predicate, however, were this predicate to be of degree two or higher, questions would be raised (should the variable bind to the predicate or is it a mistake? in which position should the variable bind?), so the parser should not attempt to do this.
-
-6. (In a quantifier statement, predicates which do not bind to variables are not allowed, i.e. something like '(∀x)(P<sup>1</sup>a)' is not allowed because 'P<sup>1</sup>a' is a statement, not a predicate. Since a predicate cannot be composed of statements, it is invalid syntax to use such as the subject for a quantifier.) <- This follows from the other rules, I just wanted to make it explicit.
+5. Quantifiers must always bind to a variable, and from that it follows that the simple predicate in a quantifier statement must always have the variable bound to it, or in the case of a compound predicate, each of its component simple predicates must have the variable bound to them.
 
 This is the syntax for RPL for now.
