@@ -28,7 +28,7 @@ The following four rules are based off the book but not fully from it:
 11. A statement can have only one main connective (a main connective is such connective that has the widest scope in the statement; connectives are the tokens of symbols that represent each complex statement). An exception for the need to use groupers is made in the book for statements that consist purely of logical conjunctions or purely of logical disjunctions, since no ambiguity is introduced, however, I'll not relax this rule here for simplicity sake. 
 Hence, parentheses are mandatory around PL complex statements (except logical negations). There is no reason to allow parentheses to be omitted if in pretty much all cases it results in ambiguity.
 
-12. Only logical conjunctions, logical disjunctions, logical negations, and logical conditionals are complex statements.
+12. Only logical conjunctions, logical negations, logical disjunctions, and logical conditionals are complex statements.
 
 13. Only simple and complex statements are well-formed formulas.
 
