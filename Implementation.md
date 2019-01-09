@@ -1,7 +1,7 @@
 * It must be possible to implement the truth tree method on the parser's result
 * The result must be a high-level representation of the input
 
-View of the public API:
+View of the public API: // Does not represent the current state of the language
  
       pub struct StatementSet;
       pub struct Argument;
@@ -73,11 +73,11 @@ View of the public API:
       }
 
 The parser shall be divided into three components:
-- InputStream
+- ParserInputCursor
 - Lexer
 - Parser
 
-InputStream must be able to:
+ParserInputCursor must be able to:
 - read Unicode characters one by one
 - peek at, at the very least, the next character
 - keep track of line/column
