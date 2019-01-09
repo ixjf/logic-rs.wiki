@@ -73,6 +73,6 @@ Hence, parentheses are mandatory around PL complex statements (except logical ne
 
 4. Variables are terms.
 
-5. Quantifiers must always bind to a variable, and from that it follows that the simple predicate in a quantifier statement must always have the variable bound to it, or in the case of a compound predicate, each of its component simple predicates must have the variable bound to them.
+5. Quantifiers must always bind to a variable, and from that it follows that the subject of a quantifier statement (the predicate) must bind to a variable as well (a predicate that binds only to singular terms forms a statement, but the subject of a quantifier must be a predicate; compound predicates, as well, can't be formed out of statements).
 
 This is the syntax for RPL for now.
