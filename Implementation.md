@@ -80,6 +80,7 @@ The parser shall be divided into three components:
 InputStream must be able to:
 - read Unicode characters one by one
 - peek at, at the very least, the next character
+- keep track of line/column
 
 Lexer will:
 - (following ABNF grammar) check for valid tokens and store them in a list
