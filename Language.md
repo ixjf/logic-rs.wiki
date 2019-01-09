@@ -1,11 +1,11 @@
 - Relational Predicate Logic builds upon Property Predicate Logic, and that in turn builds upon Propositional Logic, without backwards incompatibility other than a few minor conventions, hence the parser should drop those to be compatible with all three types of logic.
 
-- Grammar, terminology, and semantics all come from the book "Meaning and Argument: An Introduction To Logic Through Language", with the exception of a few conventions, e.g. the ones mentioned above and the other ones mentioned below. Semantics are not discussed here since they are not modified from this book and are not specific to this book either. Unicode tokens, like the book uses, are accepted.
+- Grammar, terminology, and semantics all come from the book "Meaning and Argument: An Introduction To Logic Through Language", with the exception of a few conventions, but it is made clear throughout this page which ones these are. Semantics are not discussed here since they are not modified from this book and are not specific to it either. Unicode tokens, like the book uses, are accepted.
 
 ##
 Here are listed all the rules adopted from the book that are necessary to write the interpreter and write valid RPL formulas. The development ABNF grammar can be found [here](../blob/master/GRAMMAR.abnf). The simplified ABNF grammar can be found [here](../blob/master/GRAMMAR-simplified.abnf).
 
-## Interpreter-specific rules
+## Interpreter-specific Grammar
 1. White spaces are allowed between any well-formed formula (!!!!!!! is it so?).
 
 2. A statement set is delimited by curly brackets: '{' and '}'. Between each bracket, there can be one or more statements separated by a comma ','.
@@ -14,18 +14,20 @@ Here are listed all the rules adopted from the book that are necessary to write 
 
 4. Input can only be one instance of either a statement set or an argument.
 
-## Rules of Propositional Logic
-9. Groupers are used to specify precedence/scope. They are symbolized by the symbols '(' (opening) and ')' (closing), and a well-formed formula sits in between them.
+## Propositional Logic Grammar
+1. A token is any occurrence of a type.
 
-1. A simple statement is symbolized by a single capital block letter from the alphabet ('A', 'B', 'C', 'D' ... 'Z'), with the option of adding a subscript to them, either in Unicode, as in 'A<sub>1</sub>', 'A<sub>2</sub>' ... 'A<sub>n</sub>', or in ASCII, as in 'A1', 'A2', 'An'. Only positive integers are allowed as subscripts. Leading zeros are not allowed.
+9. Groupers are used to specify precedence/scope. They are symbolized by the tokens '(' (opening) and ')' (closing), and a well-formed formula sits in between them. Groupers are optional whenever it is not specified that groupers are required.
 
-2. A logical conjunction is symbolized by the symbol '&' (the ampersand). It takes two conjuncts, one on each side of the symbol, which must both be statements.
+1. A simple statement is symbolized by a single capital block letter from the alphabet ('A', 'B', 'C', 'D' ... 'Z'), with the option of adding a subscript to them, either in Unicode, as in 'A<sub>1</sub>', 'A<sub>2</sub>' ... 'A<sub>n</sub>', or in ASCII, as in 'A1', 'A2', 'An' (only positive integers are allowed as subscripts; leading zeros are not allowed). Each different combination of letter/subscript denotes a type. If multiple tokens of the same combination appear, it is assumed that it is meant to be the same type.
 
-3. A logical negation is symbolized by the symbol '~' (the tilde). It takes one conjunct, at the right of the symbol, which must be a statement.
+2. A logical conjunction is a type of statement which is symbolized by the connective '&' (the ampersand). It takes two conjuncts, one on each side of the symbol, which must both be statements. That is, if α and β are statements, then so is '(α & β)'.
 
-5. A logical disjunction is symbolized in Unicode by the symbol '∨' (the vel; kind of incorrectly called wedge throughout the book?) or in ASCII by the symbol '+'. It takes two conjuncts, one on each side of the symbol, which must both be statements.
+3. A logical negation is a type of statement which is symbolized by the connective '~' (the tilde). It takes one conjunct, at the right of the symbol, which must be a statement. That is, if α is a statement, then so is '~α'.
 
-6. A logical conditional is symbolized in Unicode by the symbol '⊃' (the horseshoe) or in ASCII by the symbol '->'. It takes two conjuncts, one on each side of the symbol, which must both be statements.
+5. A logical disjunction is a type of statement which is symbolized in Unicode by the connective '∨' (the vel; kind of incorrectly called wedge throughout the book?) or in ASCII by the connective '+'. It takes two conjuncts, one on each side of the symbol, which must both be statements. That is, if α and β are statements, then so are '(α ∨ β)' and '(α + β)'.
+
+6. A logical conditional is symbolized in Unicode by the connective '⊃' (the horseshoe) or in ASCII by the connective '->'. It takes two conjuncts, one on each side of the symbol, which must both be statements.
 
 4. A statement can have only one main connective (a main connective is such connective that has the widest scope in the statement; connectives are the tokens that represent each complex statement). An exception for the need to use groupers is made in the book for statements that consist purely of logical conjunctions or purely of logical disjunctions, since no ambiguity is introduced, however, I'll not relax this rule here for simplicity sake. 
 Hence, parentheses are mandatory around PL complex statements (except logical negations). There is no reason to allow parentheses to be omitted if in pretty much all cases it results in ambiguity.
