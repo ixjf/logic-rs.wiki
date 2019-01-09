@@ -83,7 +83,7 @@ ParserInputCursor must be able to:
 - keep track of line/column
 
 Lexer will:
-- (following ABNF grammar) check for valid tokens and store them in a list
+- (following ABNF grammar) check for valid expressions and store them in a list
 
 Parser will:
-- (following ABNF grammar) read the lexer's result and check the actual syntax, creating the AST meanwhile
+- (following ABNF grammar) read the lexer's result and check if those expressions match any rule
