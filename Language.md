@@ -6,7 +6,7 @@
 Here are listed all the rules adopted from the book that are necessary to write the interpreter and write valid RPL formulas. The development ABNF grammar can be found [here](../blob/master/GRAMMAR.abnf). The simplified ABNF grammar can be found [here](../blob/master/GRAMMAR-simplified.abnf) (this page is up-to-date with commit: xxx).
 
 ## Interpreter-specific Grammar
-1. White spaces are allowed between any well-formed expression.
+1. White spaces/return are allowed between any well-formed expression.
 
 2. A statement set is delimited by curly brackets: '{' and '}'. Between each bracket, there can be one or more statements separated by a comma ','.
 
