@@ -30,7 +30,7 @@ Hence, parentheses are mandatory around PL complex statements (except logical ne
 
 12. Only logical conjunctions, logical negations, logical disjunctions, and logical conditionals are complex statements.
 
-13. Only simple and complex statements are well-formed formulas.
+13. Only simple and complex statements and groupers are well-formed formulas.
 
 14. Only simple and complex statements are statements.
 
