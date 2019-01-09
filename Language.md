@@ -3,7 +3,7 @@
 - Grammar, terminology, and semantics all come from the book "Meaning and Argument: An Introduction To Logic Through Language", with the exception of a few conventions, but it is made clear throughout this page which ones these are. I try to introduce as little new grammar or terminology to the book as possible, but there are certain fundamental terms behind what is explained that are not so well-defined or obvious to the reader; most of what I added (tokens, types, terms, well-formed formulas) is likely less 'general' than what someone more knowledgeable of logic might come up with (and maybe even flat-out wrong!), but it does the job (they're internal to the language). Semantics are not discussed here since they are not modified from this book and are not specific to it either. Unicode tokens, like the book uses, are accepted.
 
 ##
-Here are listed all the rules adopted from the book that are necessary to write the interpreter and write valid RPL formulas. The development ABNF grammar can be found [here](../blob/master/GRAMMAR.abnf). The simplified ABNF grammar can be found [here](../blob/master/GRAMMAR-simplified.abnf).
+Here are listed all the rules adopted from the book that are necessary to write the interpreter and write valid RPL formulas. The development ABNF grammar can be found [here](../blob/master/GRAMMAR.abnf). The simplified ABNF grammar can be found [here](../blob/master/GRAMMAR-simplified.abnf) (this page is up-to-date with commit: xxx).
 
 ## Interpreter-specific Grammar
 1. White spaces are allowed between any well-formed formula (!!!!!!! is it so?).
@@ -20,13 +20,13 @@ The following four rules are based off the book but not fully from it:
 
 2. A type is any instantiation of a well-formed expression.
 
-3. A well-formed expression is any character or string of characters with a well-defined meaning, e.g. a statement.
+3. A well-formed expression is any character or string of characters with a well-defined meaning, e.g. a statement or a connective.
 
 4. The instantiation of a symbol is itself.
 ##
 5. Groupers are used to specify precedence/scope. They are symbolized by the tokens '(' (opening) and ')' (closing), and a well-formed formula sits in between them. Groupers are optional whenever it is not specified that groupers are required.
 
-6. A simple statement is a kind of statement which is symbolized by a single capital block letter from the alphabet ('A', 'B', 'C', 'D' ... 'Z'), with the option of adding a subscript to them, as in 'A<sub>1</sub>', 'A<sub>2</sub>',...,'A<sub>n</sub>' (only positive integers are allowed as subscripts; leading zeros are not allowed). Each different combination of letter/subscript denotes a type. If multiple tokens of the same combination appear, it is assumed that it is meant to be the same type.
+6. A simple statement is a kind of statement which is symbolized by a single capital block letter from the alphabet ('A', 'B', 'C', 'D' ... 'Z'), with the option of adding a subscript to them, as in 'A<sub>1</sub>', 'A<sub>2</sub>',...,'A<sub>n</sub>' (only positive integers are allowed as subscripts; leading zeros are not allowed). Each different combination of letter/subscript is an instantiation of a simple statement. If multiple tokens of the same combination appear, it is assumed that it is meant to be the same type.
 
 7. A logical conjunction is a kind of statement which is symbolized by the connective '&' (the ampersand). It takes two conjuncts, one on each side of the symbol, which must both be statements. That is, if α and β are statements, then so is '(α & β)'.
 
@@ -44,22 +44,24 @@ Hence, parentheses are mandatory around PL complex statements (except logical ne
 13. Only simple and complex statements are well-formed formulas.
 
 ## Property Predicate Logic Grammar (all rules of PL apply except where explicitly said otherwise)
-1. A singular term is symbolized by a single lower case letter from the alphabet ('a', 'b', 'c' ... 'w'). As with statement letters, singular terms can be subscripted as well, both in Unicode and ASCII, as in 'a<sub>1</sub>' (Unicode), or 'a1' (ASCII). 'x', 'y', and 'z' are reserved for use as variables in RPL.
+1. A singular term is symbolized by a single lower case letter from the alphabet ('a', 'b', 'c',...,'w'). As with statement letters (the symbolization of a simple statement), singular terms can be subscripted as well, as in 'a<sub>1</sub>'. 'x', 'y', and 'z' are reserved for use as variables in RPL. Each different combination of letter/subscript is an instantiation of a simple statement. If multiple tokens of the same combination appear, it is assumed that it is meant to be the same type.
 
-2. Property predicates are symbolized by capital letters superscripted with the numeral '1' (the degree of the predicate), as in 'A<sup>1</sup>', 'B<sup>1</sup>', 'C<sup>1</sup>',...,'Z<sup>1</sup>', or in ASCII, as in 'A^1', 'B^1', 'C^1',..., 'Z^1'. These can also be subscripted, as in 'A<sub>1</sub><sup>1</sup>', 'A<sub>2</sub><sup>1</sup>', 'B<sub>n</sub><sup>1</sup>', or in ASCII, as in 'A1^1', 'A2^1', 'Bn^1'. All tokens of a predicate must be consistent regarding its degree (i.e. if predicate 'A<sup>1</sup>' appears in one statement, 'A<sup>2</sup>' cannot appear in another. 'A' either has degree one or two, not both.
+2. Property predicates are symbolized by capital letters superscripted with the numeral '1' (the degree of the predicate), as in 'A<sup>1</sup>', 'B<sup>1</sup>', 'C<sup>1</sup>',...,'Z<sup>1</sup>'. These can also be subscripted, as in 'A<sub>1</sub><sup>1</sup>', 'A<sub>2</sub><sup>1</sup>', 'B<sub>n</sub><sup>1</sup>'. Each different combination of letter/subscript with degree one is an instantiation of a property predicate. If multiple tokens of the same combination appear, it is assumed that it is meant to be the same type.
 
 3. Property predicates can be followed by a single token of a singular term type, without any spaces between them, as in 'A<sup>1</sup>b', where 'A<sup>1</sup>' is a property predicate and 'b' is a token of a singular term type, forming singular subject-predicate statements.
 
-4. Predicates can be either simple or compound. A simple predicate is simply a property predicate. A compound predicate is composed of property predicates joined together by one or more of the four connectives from PL: '&', '~', '∨', and '⊃' (or their ASCII alternatives), as in '(P<sup>1</sup> & M<sup>1</sup>)'. Compound predicates can only appear as the subject of quantifiers. Because the four connectives from PL only worked with statements, it begs for 5. Parentheses are mandatory around compound predicates. There is no reason to allow parentheses to be omitted if it results in ambiguity.
+4. Predicates can be either simple or compound. A simple predicate is simply a property predicate. A compound predicate is composed of property predicates joined together by one or more of the four connectives from PL: '&', '~', '∨', and '⊃', as in '(P<sup>1</sup> & M<sup>1</sup>)'. Because the four connectives from PL only worked with statements, it begs for 5. Parentheses are mandatory around compound predicates. There is no reason to allow parentheses to be omitted if it results in ambiguity.
 
-5. When any one of the four connectives from PL ('&', '~', '∨', and '⊃', or any of their ASCII alternatives) are used in the case specified in 4. (forming a compound predicate), the resulting expression is not a statement but a predicate, and hence, holds no truth-value. The meaning of the connective holds only when considered in a quantifier statement.
+5. When any one of the four connectives from PL ('&', '~', '∨', and '⊃') are used in the case specified in 4. (forming a compound predicate), the resulting expression is not a statement but a predicate, and hence, holds no truth-value. The meaning of the connective holds only when considered in a quantifier statement.
 
-6. An existential quantifier statement is symbolized by the symbol '∃' (backwards 'E') in Unicode, or by the identifier 'EXISTS>' in ASCII. It is followed by a predicate, either simple or compound.
+6. An existential quantifier statement is symbolized by the symbol '∃' (backwards 'E'). It is followed by a predicate, either simple or compound.
 
-7. An universal quantifier statement is symbolized by the symbol '∀' (upside-down 'A') in Unicode, or by the identifier 'EVERY>' in ASCII. It is followed by a predicate, either simple or compound.
+7. An universal quantifier statement is symbolized by the symbol '∀' (upside-down 'A'). It is followed by a predicate, either simple or compound.
+
+8. Singular terms are terms.
 
 ## Rules of Relational Predicate Logic (all rules of PPL apply)
-1. Simple predicates are extended to two-place, three-place, etc. predicates. Predicates are renamed to 'relations' (although the name 'predicate' also stands), as they assert that a relationship holds between n relata. The degree of the predicate is n, the number of relata, hence relations are symbolized as 'A<sup>n</sup><...>', 'B<sup>n</sup><...>', and so on, where <...> are singular terms and/or variables. Any other rule that applies to property predicates also applies to relations.
+1. Simple predicates are extended to two-place, three-place, etc. predicates. Predicates are renamed to 'relations' (although the name 'predicate' also stands), as they assert that a relationship holds between n relata. The degree of the predicate is n, the number of relata, hence relations are symbolized as 'A<sup>n</sup><...>', 'B<sup>n</sup><...>', and so on, where <...> are singular terms and/or variables. Any other rule that applies to property predicates also applies to relations. It follows that if predicate 'A<sup>1</sup>' appears in one statement, 'A<sup>2</sup>' cannot appear anywhere else, since 'A' either is an instantiation of a predicate of degree one, or an instantiation of a predicate of degree two.
 
 2. The order in which the tokens of singular term types appear in predicates is always interpreted from left-to-right.
 
