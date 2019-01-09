@@ -3,15 +3,6 @@
 ##
 Here are listed all the rules adopted from the book that are necessary to write the interpreter and write valid RPL formulas. The development ABNF grammar can be found [here](../blob/master/GRAMMAR.abnf). The simplified ABNF grammar can be found [here](../blob/master/GRAMMAR-simplified.abnf) (this page is up-to-date with commit: xxx).
 
-## Interpreter-specific Grammar
-1. White spaces/return are allowed between any well-formed expression.
-
-2. A statement set is delimited by curly brackets: '{' and '}'. Between each bracket, there can be one or more statements separated by a comma ','.
-
-3. An argument is composed of one or more premises (a statement), each separated from the other by a comma ',', and a conclusion (also a statement), indicated by the token '.:.' (dot colon dot). The conclusion must follow after the premises. There is no comma between the last premise and the conclusion.
-
-4. Input can only be one instance of either a statement set or an argument.
-
 ## Propositional Logic Grammar
 The following four rules are based off the book but not fully from it:
 1. A token is any occurrence of a type.
@@ -76,3 +67,12 @@ Hence, parentheses are mandatory around PL complex statements (except logical ne
 5. Quantifiers must always bind to a variable, and from that it follows that the subject of a quantifier statement (the predicate) must bind to a variable as well (a simple predicate that binds only to singular terms forms a statement, but the subject of a quantifier must be a predicate; compound predicates, as well, can't be formed out of statements).
 
 This is the syntax for RPL for now.
+
+## Interpreter-specific Grammar
+1. White spaces/return are allowed between any well-formed expression.
+
+2. A statement set is delimited by curly brackets: '{' and '}'. Between each bracket, there can be one or more statements separated by a comma ','.
+
+3. An argument is composed of one or more premises (a statement), each separated from the other by a comma ',', and a conclusion (also a statement), indicated by the token '.:.' (dot colon dot). The conclusion must follow after the premises. There is no comma between the last premise and the conclusion.
+
+4. Input can only be one instance of either a statement set or an argument.
