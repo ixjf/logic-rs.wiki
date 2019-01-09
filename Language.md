@@ -9,7 +9,7 @@ The following four rules are based off the book but not fully from it:
 
 2. A type is any instantiation of a well-formed expression.
 
-3. A well-formed expression is any character or string of characters with a well-defined meaning, e.g. a statement or a connective.
+3. A well-formed expression is any character or string of characters with a well-defined meaning, e.g. a statement or a connective (ANYTHING that has any grammatical meaning is an expression).
 
 4. The instantiation of a symbol is the symbol itself.
 ##
