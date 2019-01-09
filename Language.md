@@ -60,9 +60,11 @@ Hence, parentheses are mandatory around PL complex statements (except logical ne
 
 8. When any one of the four connectives from PL ('&', '~', '∨', and '⊃') are used in the case specified in 4. (forming a compound predicate), the resulting expression is not a statement but a predicate, and hence, holds no truth-value. The meaning of the connective holds only when considered in a quantifier statement.
 
-9. An existential quantifier statement is symbolized by the symbol '∃' (backwards 'E'), followed by a predicate, either simple or compound.
+9. An existential quantifier statement is a kind of statement which is symbolized by the symbol '∃' (backwards 'E'), followed by a predicate, either simple or compound.
 
-10. An universal quantifier statement is symbolized by the symbol '∀' (upside-down 'A'), followed by a predicate, either simple or compound.
+10. An universal quantifier statement is a kind of statement which is symbolized by the symbol '∀' (upside-down 'A'), followed by a predicate, either simple or compound.
+
+11. Both existential and universal quantifier statements are kinds of complex statements.
 
 ## Relational Predicate Logic Grammar (all rules of PPL apply except where explicitly said otherwise)
 1. Simple predicates are extended to two-place, three-place, etc. predicates. Predicates are renamed to 'relations' (although the name 'predicate' also applies), as they assert that a relationship holds between some number of relata. The degree of the predicate is the number of relata between which the relationship holds, hence relations are symbolized as 'A<sup>n</sup>', 'B<sup>n</sup>', and so on. Any other rule that applies to property predicates also applies to relations. The degree of a predicate does not serve as a factor of distinction between types. If predicate 'A<sup>1</sup>' appears in one statement, 'A<sup>2</sup>' cannot appear anywhere else, since 'A' either is an instantiation of a predicate of degree one, or an instantiation of a predicate of degree two.
