@@ -1,34 +1,38 @@
 - Relational Predicate Logic builds upon Property Predicate Logic, and that in turn builds upon Propositional Logic, without backwards incompatibility other than a few minor conventions, hence the parser should drop those to be compatible with all three types of logic.
 
-- Grammar, terminology, and semantics all come from the book "Meaning and Argument: An Introduction To Logic Through Language", with the exception of a few conventions, e.g. the ones mentioned above and the other ones mentioned below. Semantics are not discussed here since they are not modified from this book and are not specific to this book either.
+- Grammar, terminology, and semantics all come from the book "Meaning and Argument: An Introduction To Logic Through Language", with the exception of a few conventions, e.g. the ones mentioned above and the other ones mentioned below. Semantics are not discussed here since they are not modified from this book and are not specific to this book either. Unicode tokens, like the book uses, are accepted.
 
 ##
-Here are listed all the rules adopted from the book that are necessary to write the interpreter and write valid RPL formulas. The developer ABNF grammar can be found [here](../blob/master/GRAMMAR.abnf). The simplified (i.e. non-development-friendly) ABNF grammar can be found [here](../blob/master/GRAMMAR-simplified.abnf).
+Here are listed all the rules adopted from the book that are necessary to write the interpreter and write valid RPL formulas. The development ABNF grammar can be found [here](../blob/master/GRAMMAR.abnf). The simplified ABNF grammar can be found [here](../blob/master/GRAMMAR-simplified.abnf).
 
-## Common Rules
-1. The grammar derives the Unicode tokens from the book, but there should be ASCII equivalents.
+## Interpreter-specific rules
+1. White spaces are allowed between any well-formed formula (!!!!!!! is it so?).
 
-2. White spaces are allowed everywhere between tokens, except between a relation and its relata.
+2. A statement set is delimited by curly brackets: '{' and '}'. Between each bracket, there can be one or more statements separated by a comma ','.
 
-3. Both statement sets and arguments should be interpretable. Statement sets begin with a '{' and are closed with a '}'. Within, statements can be inserted, each one separated by a comma (','). Arguments do not need brackets at the beginning and end, but statements are also listed and separated by a comma. The conclusion must always be placed after all statements, and is not separated from the statements by a comma but by the conclusion indicator token '.:.'.
+3. An argument is composed of one or more premises (a statement), each separated from the other by a comma ',', and a conclusion (also a statement), indicated by the token '.:.' (dot colon dot). The conclusion must follow after the premises. There is no comma between the last premise and the conclusion.
 
 4. Input can only be one instance of either a statement set or an argument.
 
-5. Groupers, or parentheses, are symbolized by the symbols '(' (opening) and ')' (closing), with either a statement or a predicate within, and their function is to specify precedence and/or scope.
-
 ## Rules of Propositional Logic
+9. Groupers are used to specify precedence/scope. They are symbolized by the symbols '(' (opening) and ')' (closing), and a well-formed formula sits in between them.
+
 1. A simple statement is symbolized by a single capital block letter from the alphabet ('A', 'B', 'C', 'D' ... 'Z'), with the option of adding a subscript to them, either in Unicode, as in 'A<sub>1</sub>', 'A<sub>2</sub>' ... 'A<sub>n</sub>', or in ASCII, as in 'A1', 'A2', 'An'. Only positive integers are allowed as subscripts. Leading zeros are not allowed.
 
 2. A logical conjunction is symbolized by the symbol '&' (the ampersand). It takes two conjuncts, one on each side of the symbol, which must both be statements.
 
 3. A logical negation is symbolized by the symbol '~' (the tilde). It takes one conjunct, at the right of the symbol, which must be a statement.
 
-8. A statement can have only one main connective (a main connective is such connective that has the widest scope in the statement; connectives are the tokens that represent each complex statement). An exception for the need to use groupers is made in the book for statements that consist purely of logical conjunctions or purely of logical disjunctions, since no ambiguity is introduced, however, I'll not relax this rule here for simplicity sake. 
+5. A logical disjunction is symbolized in Unicode by the symbol '∨' (the vel; kind of incorrectly called wedge throughout the book?) or in ASCII by the symbol '+'. It takes two conjuncts, one on each side of the symbol, which must both be statements.
+
+6. A logical conditional is symbolized in Unicode by the symbol '⊃' (the horseshoe) or in ASCII by the symbol '->'. It takes two conjuncts, one on each side of the symbol, which must both be statements.
+
+4. A statement can have only one main connective (a main connective is such connective that has the widest scope in the statement; connectives are the tokens that represent each complex statement). An exception for the need to use groupers is made in the book for statements that consist purely of logical conjunctions or purely of logical disjunctions, since no ambiguity is introduced, however, I'll not relax this rule here for simplicity sake. 
 Hence, parentheses are mandatory around PL complex statements (except logical negations). There is no reason to allow parentheses to be omitted if in pretty much all cases it results in ambiguity.
 
-9. A logical disjunction is symbolized in Unicode by the symbol '∨' (the vel; kind of incorrectly called wedge throughout the book?) or in ASCII by the symbol '+'. It takes two conjuncts, one on each side of the symbol, which must both be statements.
+7. Only logical conjunctions, logical disjunctions, logical negations, and logical conditionals are complex statements.
 
-10. A logical conditional is symbolized in Unicode by the symbol '⊃' (the horseshoe) or in ASCII by the symbol '->'. It takes two conjuncts, one on each side of the symbol, which must both be statements.
+8. Only simple and complex statements are well-formed formulas.
 
 ## Rules of Property Predicate Logic (all rules of PL apply)
 1. A singular term is symbolized by a single lower case letter from the alphabet ('a', 'b', 'c' ... 'w'). As with statement letters, singular terms can be subscripted as well, both in Unicode and ASCII, as in 'a<sub>1</sub>' (Unicode), or 'a1' (ASCII). 'x', 'y', and 'z' are reserved for use as variables in RPL.
@@ -46,7 +50,7 @@ Hence, parentheses are mandatory around PL complex statements (except logical ne
 7. An universal quantifier statement is symbolized by the symbol '∀' (upside-down 'A') in Unicode, or by the identifier 'EVERY>' in ASCII. It is followed by a predicate, either simple or compound.
 
 ## Rules of Relational Predicate Logic (all rules of PPL apply)
-1. Simple predicates are extended to two-place, three-place, etc. predicates. Predicates are renamed to 'relations' (although the name 'predicate' also stands), as they assert that a relationship holds between n relata. The degree of the predicate is n, the number of relata, hence relations are symbolized as 'A<sup>n</sup>', 'B<sup>n</sup>', and so on. Any other rule that applies to property predicates also applies to relations.
+1. Simple predicates are extended to two-place, three-place, etc. predicates. Predicates are renamed to 'relations' (although the name 'predicate' also stands), as they assert that a relationship holds between n relata. The degree of the predicate is n, the number of relata, hence relations are symbolized as 'A<sup>n</sup><...>', 'B<sup>n</sup><...>', and so on, where <...> are singular terms and/or variables. Any other rule that applies to property predicates also applies to relations.
 
 2. The order in which the tokens of singular term types appear in predicates is always interpreted from left-to-right.
 
