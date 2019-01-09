@@ -32,6 +32,8 @@ Hence, parentheses are mandatory around PL complex statements (except logical ne
 
 13. Only simple and complex statements are well-formed formulas.
 
+14. Only simple and complex statements are statements.
+
 ## Property Predicate Logic Grammar (all rules of PL apply except where explicitly said otherwise)
 1. A singular term is symbolized by a single lower case letter from the alphabet ('a', 'b', 'c',...,'w'). As with statement letters (the symbolization of a simple statement), singular terms can be subscripted as well, as in 'a<sub>1</sub>'. 'x', 'y', and 'z' are reserved for use as variables in RPL. Each different combination of letter/subscript is an instantiation of a simple statement. If multiple tokens of the same combination appear, it is assumed that it is meant to be the same type.
 
