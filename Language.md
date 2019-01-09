@@ -1,6 +1,6 @@
 - Relational Predicate Logic builds upon Property Predicate Logic, and that in turn builds upon Propositional Logic, without backwards incompatibility other than a few minor conventions, hence the parser should drop those to be compatible with all three types of logic.
 
-- Grammar, terminology, and semantics all come from the book "Meaning and Argument: An Introduction To Logic Through Language", with the exception of a few conventions, but it is made clear throughout this page which ones these are. Semantics are not discussed here since they are not modified from this book and are not specific to it either. Unicode tokens, like the book uses, are accepted.
+- Grammar, terminology, and semantics all come from the book "Meaning and Argument: An Introduction To Logic Through Language", with the exception of a few conventions, but it is made clear throughout this page which ones these are. I try to introduce as little new grammar or terminology to the book as possible, but there are certain fundamental terms behind what is explained that are not so well-defined or obvious to the reader; most of what I added (tokens, types, terms, well-formed formulas) is likely less 'general' than what someone more knowledgeable of logic might come up with (and maybe even flat-out wrong!), but it does the job (they're internal to the language). Semantics are not discussed here since they are not modified from this book and are not specific to it either. Unicode tokens, like the book uses, are accepted.
 
 ##
 Here are listed all the rules adopted from the book that are necessary to write the interpreter and write valid RPL formulas. The development ABNF grammar can be found [here](../blob/master/GRAMMAR.abnf). The simplified ABNF grammar can be found [here](../blob/master/GRAMMAR-simplified.abnf).
@@ -15,34 +15,35 @@ Here are listed all the rules adopted from the book that are necessary to write 
 4. Input can only be one instance of either a statement set or an argument.
 
 ## Propositional Logic Grammar
+The following four rules are based off the book but not fully from it:
 1. A token is any occurrence of a type.
 
 2. A type is any instantiation of a well-formed expression.
 
 3. A well-formed expression is any character or string of characters with a well-defined meaning, e.g. a statement.
 
-3. The instantiation of a symbol is itself.
+4. The instantiation of a symbol is itself.
+##
+5. Groupers are used to specify precedence/scope. They are symbolized by the tokens '(' (opening) and ')' (closing), and a well-formed formula sits in between them. Groupers are optional whenever it is not specified that groupers are required.
 
-9. Groupers are used to specify precedence/scope. They are symbolized by the tokens '(' (opening) and ')' (closing), and a well-formed formula sits in between them. Groupers are optional whenever it is not specified that groupers are required.
+6. A simple statement is a kind of statement which is symbolized by a single capital block letter from the alphabet ('A', 'B', 'C', 'D' ... 'Z'), with the option of adding a subscript to them, as in 'A<sub>1</sub>', 'A<sub>2</sub>',...,'A<sub>n</sub>' (only positive integers are allowed as subscripts; leading zeros are not allowed). Each different combination of letter/subscript denotes a type. If multiple tokens of the same combination appear, it is assumed that it is meant to be the same type.
 
-1. A simple statement is a kind of statement which is symbolized by a single capital block letter from the alphabet ('A', 'B', 'C', 'D' ... 'Z'), with the option of adding a subscript to them, as in 'A<sub>1</sub>', 'A<sub>2</sub>',...,'A<sub>n</sub>' (only positive integers are allowed as subscripts; leading zeros are not allowed). Each different combination of letter/subscript denotes a type. If multiple tokens of the same combination appear, it is assumed that it is meant to be the same type.
+7. A logical conjunction is a kind of statement which is symbolized by the connective '&' (the ampersand). It takes two conjuncts, one on each side of the symbol, which must both be statements. That is, if α and β are statements, then so is '(α & β)'.
 
-2. A logical conjunction is a kind of statement which is symbolized by the connective '&' (the ampersand). It takes two conjuncts, one on each side of the symbol, which must both be statements. That is, if α and β are statements, then so is '(α & β)'.
+8. A logical negation is a kind of statement which is symbolized by the connective '~' (the tilde). It takes one conjunct, at the right of the symbol, which must be a statement. That is, if α is a statement, then so is '~α'.
 
-3. A logical negation is a kind of statement which is symbolized by the connective '~' (the tilde). It takes one conjunct, at the right of the symbol, which must be a statement. That is, if α is a statement, then so is '~α'.
+9. A logical disjunction is a kind of statement which is symbolized by the connective '∨' (the vel; kind of incorrectly called wedge throughout the book?). It takes two conjuncts, one on each side of the symbol, which must both be statements. That is, if α and β are statements, then so is '(α ∨ β)'.
 
-5. A logical disjunction is a kind of statement which is symbolized by the connective '∨' (the vel; kind of incorrectly called wedge throughout the book?). It takes two conjuncts, one on each side of the symbol, which must both be statements. That is, if α and β are statements, then so is '(α ∨ β)'.
+10. A logical conditional is a kind of statement which is symbolized by the connective '⊃' (the horseshoe). It takes two conjuncts, one on each side of the symbol, which must both be statements. That is, if α and β are statements, then so is '(α ⊃ β)'.
 
-6. A logical conditional is a kind of statement which is symbolized by the connective '⊃' (the horseshoe). It takes two conjuncts, one on each side of the symbol, which must both be statements. That is, if α and β are statements, then so is '(α ⊃ β)'.
-
-4. A statement can have only one main connective (a main connective is such connective that has the widest scope in the statement; connectives are the tokens of symbols that represent each complex statement). An exception for the need to use groupers is made in the book for statements that consist purely of logical conjunctions or purely of logical disjunctions, since no ambiguity is introduced, however, I'll not relax this rule here for simplicity sake. 
+11. A statement can have only one main connective (a main connective is such connective that has the widest scope in the statement; connectives are the tokens of symbols that represent each complex statement). An exception for the need to use groupers is made in the book for statements that consist purely of logical conjunctions or purely of logical disjunctions, since no ambiguity is introduced, however, I'll not relax this rule here for simplicity sake. 
 Hence, parentheses are mandatory around PL complex statements (except logical negations). There is no reason to allow parentheses to be omitted if in pretty much all cases it results in ambiguity.
 
-7. Only logical conjunctions, logical disjunctions, logical negations, and logical conditionals are complex statements.
+12. Only logical conjunctions, logical disjunctions, logical negations, and logical conditionals are complex statements.
 
-8. Only simple and complex statements are well-formed formulas.
+13. Only simple and complex statements are well-formed formulas.
 
-## Rules of Property Predicate Logic (all rules of PL apply)
+## Property Predicate Logic Grammar (all rules of PL apply except where explicitly said otherwise)
 1. A singular term is symbolized by a single lower case letter from the alphabet ('a', 'b', 'c' ... 'w'). As with statement letters, singular terms can be subscripted as well, both in Unicode and ASCII, as in 'a<sub>1</sub>' (Unicode), or 'a1' (ASCII). 'x', 'y', and 'z' are reserved for use as variables in RPL.
 
 2. Property predicates are symbolized by capital letters superscripted with the numeral '1' (the degree of the predicate), as in 'A<sup>1</sup>', 'B<sup>1</sup>', 'C<sup>1</sup>',...,'Z<sup>1</sup>', or in ASCII, as in 'A^1', 'B^1', 'C^1',..., 'Z^1'. These can also be subscripted, as in 'A<sub>1</sub><sup>1</sup>', 'A<sub>2</sub><sup>1</sup>', 'B<sub>n</sub><sup>1</sup>', or in ASCII, as in 'A1^1', 'A2^1', 'Bn^1'. All tokens of a predicate must be consistent regarding its degree (i.e. if predicate 'A<sup>1</sup>' appears in one statement, 'A<sup>2</sup>' cannot appear in another. 'A' either has degree one or two, not both.
