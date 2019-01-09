@@ -17,19 +17,25 @@ Here are listed all the rules adopted from the book that are necessary to write 
 ## Propositional Logic Grammar
 1. A token is any occurrence of a type.
 
+2. A type is any instantiation of a well-formed expression.
+
+3. A well-formed expression is any character or string of characters with a well-defined meaning, e.g. a statement.
+
+3. The instantiation of a symbol is itself.
+
 9. Groupers are used to specify precedence/scope. They are symbolized by the tokens '(' (opening) and ')' (closing), and a well-formed formula sits in between them. Groupers are optional whenever it is not specified that groupers are required.
 
-1. A simple statement is symbolized by a single capital block letter from the alphabet ('A', 'B', 'C', 'D' ... 'Z'), with the option of adding a subscript to them, either in Unicode, as in 'A<sub>1</sub>', 'A<sub>2</sub>' ... 'A<sub>n</sub>', or in ASCII, as in 'A1', 'A2', 'An' (only positive integers are allowed as subscripts; leading zeros are not allowed). Each different combination of letter/subscript denotes a type. If multiple tokens of the same combination appear, it is assumed that it is meant to be the same type.
+1. A simple statement is a kind of statement which is symbolized by a single capital block letter from the alphabet ('A', 'B', 'C', 'D' ... 'Z'), with the option of adding a subscript to them, as in 'A<sub>1</sub>', 'A<sub>2</sub>',...,'A<sub>n</sub>' (only positive integers are allowed as subscripts; leading zeros are not allowed). Each different combination of letter/subscript denotes a type. If multiple tokens of the same combination appear, it is assumed that it is meant to be the same type.
 
-2. A logical conjunction is a type of statement which is symbolized by the connective '&' (the ampersand). It takes two conjuncts, one on each side of the symbol, which must both be statements. That is, if α and β are statements, then so is '(α & β)'.
+2. A logical conjunction is a kind of statement which is symbolized by the connective '&' (the ampersand). It takes two conjuncts, one on each side of the symbol, which must both be statements. That is, if α and β are statements, then so is '(α & β)'.
 
-3. A logical negation is a type of statement which is symbolized by the connective '~' (the tilde). It takes one conjunct, at the right of the symbol, which must be a statement. That is, if α is a statement, then so is '~α'.
+3. A logical negation is a kind of statement which is symbolized by the connective '~' (the tilde). It takes one conjunct, at the right of the symbol, which must be a statement. That is, if α is a statement, then so is '~α'.
 
-5. A logical disjunction is a type of statement which is symbolized in Unicode by the connective '∨' (the vel; kind of incorrectly called wedge throughout the book?) or in ASCII by the connective '+'. It takes two conjuncts, one on each side of the symbol, which must both be statements. That is, if α and β are statements, then so are '(α ∨ β)' and '(α + β)'.
+5. A logical disjunction is a kind of statement which is symbolized by the connective '∨' (the vel; kind of incorrectly called wedge throughout the book?). It takes two conjuncts, one on each side of the symbol, which must both be statements. That is, if α and β are statements, then so is '(α ∨ β)'.
 
-6. A logical conditional is symbolized in Unicode by the connective '⊃' (the horseshoe) or in ASCII by the connective '->'. It takes two conjuncts, one on each side of the symbol, which must both be statements.
+6. A logical conditional is a kind of statement which is symbolized by the connective '⊃' (the horseshoe). It takes two conjuncts, one on each side of the symbol, which must both be statements. That is, if α and β are statements, then so is '(α ⊃ β)'.
 
-4. A statement can have only one main connective (a main connective is such connective that has the widest scope in the statement; connectives are the tokens that represent each complex statement). An exception for the need to use groupers is made in the book for statements that consist purely of logical conjunctions or purely of logical disjunctions, since no ambiguity is introduced, however, I'll not relax this rule here for simplicity sake. 
+4. A statement can have only one main connective (a main connective is such connective that has the widest scope in the statement; connectives are the tokens of symbols that represent each complex statement). An exception for the need to use groupers is made in the book for statements that consist purely of logical conjunctions or purely of logical disjunctions, since no ambiguity is introduced, however, I'll not relax this rule here for simplicity sake. 
 Hence, parentheses are mandatory around PL complex statements (except logical negations). There is no reason to allow parentheses to be omitted if in pretty much all cases it results in ambiguity.
 
 7. Only logical conjunctions, logical disjunctions, logical negations, and logical conditionals are complex statements.
