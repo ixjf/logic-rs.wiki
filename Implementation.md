@@ -7,10 +7,6 @@ View of the public API: // Does not represent the current state of the language
       pub struct Argument;
 
       impl StatementSet {
-          pub fn is_consistent() -> bool {
-              // defined in a separate trait?
-          }
-
           pub fn statements() -> Vec<Statement> {
               //
           }
@@ -23,11 +19,6 @@ View of the public API: // Does not represent the current state of the language
 
           pub fn conclusion() -> Statement {
               //
-          }
-
-          pub fn is_valid() -> bool {
-              // implements truth tree method
-              // defined in a separate trait?
           }
       }
 
@@ -69,6 +60,16 @@ View of the public API: // Does not represent the current state of the language
       impl Parser {
           pub fn result() -> ParseResult {
               ParseResult::StatementSet(StatementSet {})
+          }
+      }
+
+      mod TruthTreeMethod {
+          pub fn is_consistent(ss: ParseResult::StatementSet) -> bool { // not valid syntax?
+
+          }
+
+          pub fn is_valid(arg: ParseResult::Argument) -> bool {
+
           }
       }
 
