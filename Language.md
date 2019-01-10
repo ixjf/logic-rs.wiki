@@ -70,7 +70,7 @@ Hence, parentheses are mandatory around PL complex statements (except logical ne
 
 This is the syntax for RPL for now.
 
-## Interpreter-specific Grammar
+## Interpreter-specific Grammar (all previous rules apply)
 1. White spaces/return are allowed between any well-formed expression.
 
 2. A statement set is delimited by curly brackets: '{' (opening) and '}' (closing). Between each bracket, there can be one or more statements separated by a comma ','.
