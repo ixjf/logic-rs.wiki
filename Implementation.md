@@ -73,7 +73,7 @@ View of the public API: // Does not represent the current state of the language
           }
       }
 
-The parser shall be divided into three components:
+The interpreter shall be divided into three components:
 - SourceReader
 - Lexer
 - Parser
