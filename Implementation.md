@@ -84,7 +84,7 @@ SourceReader must be able to:
 - keep track of line/column
 
 Lexer will:
-- (following ABNF grammar) check for valid expressions and store them in a list
+- (following ABNF grammar) check for valid tokens and store them in a list along with line/column info
 
 Parser will:
 - (following ABNF grammar) read the lexer's result and check if those expressions match any rule
