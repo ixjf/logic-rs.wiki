@@ -59,7 +59,7 @@ View of the public API: // Does not represent the current state of the language
           LogicalConditional(Box<Statement>)
       }
 
-      pub enum InputKind {
+      pub enum ParseResult {
           StatementSet(StatementSet),
           Argument(Argument)
       }
@@ -67,17 +67,17 @@ View of the public API: // Does not represent the current state of the language
       pub struct Parser;
 
       impl Parser {
-          pub fn result() -> InputKind {
-              InputKind::StatementSet(StatementSet {})
+          pub fn result() -> ParseResult {
+              ParseResult::StatementSet(StatementSet {})
           }
       }
 
 The parser shall be divided into three components:
-- ParserInputCursor
+- SourceReader
 - Lexer
 - Parser
 
-ParserInputCursor must be able to:
+SourceReader must be able to:
 - read Unicode characters one by one
 - peek at, at the very least, the next character
 - keep track of line/column
