@@ -71,7 +71,21 @@ Hence, parentheses are mandatory around PL complex statements (except logical ne
 This is the syntax for RPL for now.
 
 ## Interpreter-specific Grammar (all previous rules apply)
-1. White spaces/return are allowed between any well-formed expression.
+1. White spaces/return are allowed between any well-formed expression, and this is equivalent to saying that white spaces/return are allowed between any well-formed expression that makes up all other expressions. From the rules of PL, PPL, RPL, and the next 2 rules, we can infer that these are the expressions for which this rule holds:
+    1. all four of the logical connectives
+    2. the grouper opening
+    3. the grouper closing
+    4. simple statement
+    5. statement set opening
+    6. statement set closing
+    7. statement separator
+    8. argument conclusion indicator
+    9. singular term
+    10. property predicate
+    11. existential quantifier
+    12. universal quantifier
+    13. relation (not taking into account possible terms attached)
+    14. variable
 
 2. A statement set is delimited by curly brackets: '{' (opening) and '}' (closing). Between each bracket, there can be one or more statements separated by a comma ','.
 
