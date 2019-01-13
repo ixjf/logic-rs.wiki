@@ -10,4 +10,4 @@
 
 - What I call 'best match parser' - a table-driven parser, i.e. grammar is hard-coded into the parser via a table, then the parser reads tokens and tries to match expressions to one of the grammar rules. With the best match, and knowing the expected amount of tokens, it can check if it's a valid expression or not:
     - It _might_ be somewhat more complex, but it'd be way easier to maintain by separating the parsing algorithm from the grammar
-    - Likely not as efficient as a recursive descent parser? But the difference is probably negligible?
+    - Likely not as efficient as a recursive descent parser, but also likely the difference is negligible. It has to try to match every rule on the first token, but from there, possible matches are few.
