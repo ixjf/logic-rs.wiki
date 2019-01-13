@@ -1,0 +1,13 @@
+# What do I want out of the parser?
+- As close to the ABNF grammar as possible
+- Easy to modify
+- Efficient
+
+# What are my choices?
+- Recursive descent parser:
+    - A **predictive** recursive descent parser _might_ work, and it's probably the easiest to implement, but it would require me to read tokens and progressively call procedure functions until I find a match. Downside is that it's probably harder to maintain should the language change, since the grammar is not declared clearly. It would also require backtracking (maybe peek_forward()/peek_back() return clone iterators that take the original data instead? might make it easier for readability and time it takes to write)
+    - A **non-predictive** recursive descent parser wouldn't even work - there's too much ambiguity in the language
+
+- What I call 'best match parser' - a table-driven parser, i.e. grammar is hard-coded into the parser via a table, then the parser reads tokens and tries to match expressions to one of the grammar rules. With the best match, and knowing the expected amount of tokens, it can check if it's a valid expression or not:
+    - It _might_ be somewhat more complex, but it'd be way easier to maintain by separating the parsing algorithm from the grammar
+    - 
