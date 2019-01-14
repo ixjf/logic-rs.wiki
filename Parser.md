@@ -12,3 +12,5 @@
 - A sort of shift/reduce parser - what I call 'best match parser' - a table-driven top-down parser, i.e. grammar is hard-coded into the parser via a table, then the parser reads tokens and tries to match expressions to one of the grammar rules. With the best match, it can check if it's a valid expression or not:
     - It _might_ be somewhat more complex, but it'd be way easier to maintain by separating the parsing algorithm from the grammar
     - Likely not as efficient as a recursive descent parser, but also likely the difference is negligible. It has to try to match every rule on the first token, but from there, possible matches are few.
+
+- Writing an on-the-fly parser generator that takes rules from either BNF or hard-coded rules in the code. (parsing BNF is probably a waste of time).
