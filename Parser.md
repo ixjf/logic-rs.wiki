@@ -13,4 +13,4 @@
     - It _might_ be somewhat more complex, but it'd be way easier to maintain by separating the parsing algorithm from the grammar
     - Likely not as efficient as a recursive descent parser, but also likely the difference is negligible. It has to try to match every rule on the first token, but from there, possible matches are few.
 
-- Writing an on-the-fly parser generator that takes rules from either BNF or hard-coded rules in the code. (parsing BNF is probably a waste of time).
+- Writing an on-the-fly parser generator that takes rules from either BNF or hard-coded rules in the code. (parsing BNF is probably a waste of time) - a recursive descent parser that does backtracking should be good enough (basically, knowing the production rules, it can test each rule individually, backtracking when a rule doesn't match, and nesting rule matching simply. Plus, it makes changing the grammar very easy.
