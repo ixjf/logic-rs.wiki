@@ -1,3 +1,5 @@
+Just use a ready-made parser. Stop wasting time.
+
 # What do I want out of the parser?
 - As close to the ABNF grammar as possible
 - Easy to modify
