@@ -31,8 +31,7 @@ The following rules are based off the book but not fully from it:
 
 13. A logical conditional is a kind of statement which is symbolized by the connective '⊃' (the horseshoe). It takes two conjuncts, one on each side of the symbol, which must both be statements. That is, if α and β are statements, then so is '(α ⊃ β)'.
 
-14. A statement can have only one main connective (a main connective is such connective that has the widest scope in the statement; connectives are the tokens of symbols that represent each complex statement). An exception for the need to use groupers is made in the book for statements that consist purely of logical conjunctions or purely of logical disjunctions, since no ambiguity is introduced, however, I'll not relax this rule here for simplicity sake. 
-Hence, parentheses are mandatory around PL complex statements (except logical negations). There is no reason to allow parentheses to be omitted if in pretty much all cases it results in ambiguity.
+14. A statement can have only one main connective (a main connective is such connective that has the widest scope in the statement; connectives are the tokens of symbols that represent each complex statement). In the book, an exception is made to the use of groupers where the resulting expression is unambiguous. Here, I'll allow groupers to be used, but will implement operator precedence as well for readability.
 
 15. Only logical conjunctions, logical negations, logical disjunctions, and logical conditionals are complex statements.
 
@@ -51,7 +50,7 @@ Hence, parentheses are mandatory around PL complex statements (except logical ne
 
 5. Singular subject-predicate statements are a kind of simple statement.
 
-6. Predicates can be either simple or compound. A simple predicate is simply a property predicate. A compound predicate is composed of other predicates joined together by one or more of the four connectives from PL: '&', '~', '∨', and '⊃', as in '(P<sup>1</sup> & M<sup>1</sup>)'. Because the four connectives from PL only worked with statements, it begs for 7. Parentheses are mandatory around compound predicates (except for the negation of a predicate). There is no reason to allow parentheses to be omitted if it results in ambiguity.
+6. Predicates can be either simple or compound. A simple predicate is simply a property predicate. A compound predicate is composed of other predicates joined together by one or more of the four connectives from PL: '&', '~', '∨', and '⊃', as in '(P<sup>1</sup> & M<sup>1</sup>)'. Because the four connectives from PL only worked with statements, it begs for 7.
 
 7. When any one of the four connectives from PL ('&', '~', '∨', and '⊃') are used in the case specified in 6. (forming a compound predicate), the resulting expression is not a statement but a predicate, and hence, holds no truth-value. The meaning of the connective holds only when considered in a quantifier statement.
 
@@ -77,7 +76,7 @@ Hence, parentheses are mandatory around PL complex statements (except logical ne
 This is the syntax for RPL for now.
 
 # Interpreter-specific Grammar (all other rules apply)
-1. Groupers are used to specify precedence/scope. They are symbolized by the tokens '(' (opening) and ')' (closing), and a well-formed formula sits in between them. Groupers are optional whenever it is not specified that groupers are required.
+1. Groupers are used to specify precedence/scope. They are symbolized by the tokens '(' (opening) and ')' (closing), and a well-formed formula sits in between them. Groupers are optional whenever it is not specified that groupers are required. In any case where groupers don't appear, operator precedence takes over.
 
 ## Restrictions
 1. The input can only be either a statement set or an argument.
