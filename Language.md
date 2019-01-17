@@ -13,7 +13,7 @@ The following five rules are based off the book but not fully from it:
 
 4. The instantiation of a symbol is the symbol itself.
 
-5. An atomic formula is any well-formed expression which cannot be analyzed into components.
+5. An atomic formula is any well-formed expression which is interpreted as an unit, with no deeper structures.
 ##
 5. Groupers are used to specify precedence/scope. They are symbolized by the tokens '(' (opening) and ')' (closing), and a well-formed formula sits in between them. Groupers are optional whenever it is not specified that groupers are required.
 
