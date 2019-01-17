@@ -45,7 +45,7 @@ Hence, parentheses are mandatory around PL complex statements (except logical ne
 
 3. Property predicates are symbolized by capital letters superscripted with the numeral '1' (the degree of the predicate), as in 'A<sup>1</sup>', 'B<sup>1</sup>', 'C<sup>1</sup>',...,'Z<sup>1</sup>'. These can also be subscripted, as in 'A<sub>1</sub><sup>1</sup>', 'A<sub>2</sub><sup>1</sup>', 'B<sub>n</sub><sup>1</sup>'. Each different combination of letter/subscript with degree one is an instantiation of a property predicate, and thus a single token. If multiple tokens of the same combination appear, it is assumed that it is meant to be the same type.
 
-4. Property predicates can be followed by a single token of a singular term type, without any spaces between them, as in 'A<sup>1</sup>b', where 'A<sup>1</sup>' is a property predicate and 'b' is a token of a singular term type, forming singular subject-predicate statements. Such kinds of statements are atomic formulas.
+4. Property predicates can be followed by a single token of a singular term type, without any spaces between them, as in 'A<sup>1</sup>b', where 'A<sup>1</sup>' is a property predicate and 'b' is a token of a singular term type, forming singular subject-predicate statements. Such expressions are atomic formulas.
 
 5. Singular subject-predicate statements are a kind of simple statement.
 
