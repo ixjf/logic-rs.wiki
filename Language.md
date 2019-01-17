@@ -4,7 +4,7 @@
 Here are listed all the rules adopted from the book that are necessary to write the interpreter and write valid RPL formulas. The development ABNF grammar can be found [here](../blob/master/GRAMMAR.abnf). The simplified ABNF grammar can be found [here](../blob/master/GRAMMAR-simplified.abnf) (this page is up-to-date with commit: xxx).
 
 ## Propositional Logic Grammar
-The following four rules are based off the book but not fully from it:
+The following five rules are based off the book but not fully from it:
 1. A token is any occurrence of a type.
 
 2. A type is any instantiation of a well-formed expression.
@@ -12,6 +12,8 @@ The following four rules are based off the book but not fully from it:
 3. A well-formed expression is any character or string of characters with a well-defined meaning, e.g. a statement or a connective (ANYTHING that has any grammatical meaning is an expression).
 
 4. The instantiation of a symbol is the symbol itself.
+
+5. An atomic formula is any well-formed expression which cannot be analyzed into components.
 ##
 5. Groupers are used to specify precedence/scope. They are symbolized by the tokens '(' (opening) and ')' (closing), and a well-formed formula sits in between them. Groupers are optional whenever it is not specified that groupers are required.
 
@@ -41,7 +43,7 @@ Hence, parentheses are mandatory around PL complex statements (except logical ne
 
 3. Property predicates are symbolized by capital letters superscripted with the numeral '1' (the degree of the predicate), as in 'A<sup>1</sup>', 'B<sup>1</sup>', 'C<sup>1</sup>',...,'Z<sup>1</sup>'. These can also be subscripted, as in 'A<sub>1</sub><sup>1</sup>', 'A<sub>2</sub><sup>1</sup>', 'B<sub>n</sub><sup>1</sup>'. Each different combination of letter/subscript with degree one is an instantiation of a property predicate. If multiple tokens of the same combination appear, it is assumed that it is meant to be the same type.
 
-4. Property predicates can be followed by a single token of a singular term type, without any spaces between them, as in 'A<sup>1</sup>b', where 'A<sup>1</sup>' is a property predicate and 'b' is a token of a singular term type, forming singular subject-predicate statements.
+4. Property predicates can be followed by a single token of a singular term type, without any spaces between them, as in 'A<sup>1</sup>b', where 'A<sup>1</sup>' is a property predicate and 'b' is a token of a singular term type, forming singular subject-predicate statements. Such kinds of statements are atomic formulas.
 
 5. Singular subject-predicate statements are a kind of simple statement.
 
@@ -58,7 +60,7 @@ Hence, parentheses are mandatory around PL complex statements (except logical ne
 11. Both existential and universal quantifier statements are kinds of complex statements.
 
 ## Relational Predicate Logic Grammar (all rules of PPL apply except where explicitly said otherwise)
-1. Simple predicates, namely property predicates, are extended to work with any degree >=1. Predicates are renamed to 'relations' (although the name 'predicate' also applies). Relations are symbolized as 'A<sup>n</sup>', 'B<sup>n</sup>', and so on, where 'n' is the degree of the predicate. Any other rule that applies to property predicates also applies to relations (namely, rule 4 and rule 3 from PPL grammar with the exceptions from here). The degree of a predicate does not serve as a factor of distinction between types. If predicate 'A<sup>1</sup>' appears in one statement, 'A<sup>2</sup>' cannot appear anywhere else, since 'A' either is an instantiation of a predicate of degree one, or an instantiation of a predicate of degree two. Relations can be bound or unbound. If they're bound, they form a statement. If they're not, then they have at least one place that is either empty or bound to a variable.
+1. Simple predicates, namely property predicates, are extended to work with any degree >=1. Predicates are renamed to 'relations' (although the name 'predicate' also applies). Relations are symbolized as 'A<sup>n</sup>', 'B<sup>n</sup>', and so on, where 'n' is the degree of the predicate. Any other rule that applies to property predicates also applies to relations (namely, rule 4 and rule 3 from PPL grammar with the exceptions from here). The degree of a predicate does not serve as a factor of distinction between types. If predicate 'A<sup>1</sup>' appears in one statement, 'A<sup>2</sup>' cannot appear anywhere else, since 'A' either is an instantiation of a predicate of degree one, or an instantiation of a predicate of degree two. Relations can be bound or unbound. If they're bound, they form a statement. If they're not, then they have at least one place that is either empty or bound to a variable. Bound predicates are atomic formulas.
 
 2. The set of tokens of terms that appear attached to predicates is always interpreted in the same order.
 
@@ -71,21 +73,7 @@ Hence, parentheses are mandatory around PL complex statements (except logical ne
 This is the syntax for RPL for now.
 
 ## Interpreter-specific Grammar (all previous rules apply)
-1. White spaces/return are allowed between any well-formed expression, and this is equivalent to saying that white spaces/return are allowed between any well-formed expression that makes up all other expressions. From the rules of PL, PPL, RPL, and the next 2 rules, we can infer that these are the expressions for which this rule holds:
-    1. all four of the logical connectives
-    2. the grouper opening
-    3. the grouper closing
-    4. simple statement
-    5. statement set opening
-    6. statement set closing
-    7. statement separator
-    8. argument conclusion indicator
-    9. singular term
-    10. property predicate
-    11. existential quantifier
-    12. universal quantifier
-    13. relation (not taking into account possible terms attached)
-    14. variable
+1. White spaces/return are allowed between any token, except in atomic formulas.
 
 2. A statement set is delimited by curly brackets: '{' (opening) and '}' (closing). Between each bracket, there can be one or more statements separated by a comma ','.
 
