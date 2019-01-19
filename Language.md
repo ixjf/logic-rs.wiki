@@ -77,5 +77,5 @@ This is the syntax for RPL for now.
 # Interpreter-specific Grammar (all other rules apply)
 1. Groupers are used to specify precedence/scope. They are symbolized by the tokens '(' (opening) and ')' (closing), and a well-formed formula sits in between them. Groupers are optional whenever it is not specified that groupers are required. In any case where groupers don't appear, operator precedence takes over.
 
-## Restrictions
+# Restrictions
 1. The input can only be either a statement set or an argument.
