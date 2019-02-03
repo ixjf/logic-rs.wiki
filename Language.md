@@ -79,5 +79,4 @@ This is the syntax for RPL for now.
 # Interpreter-specific Grammar (all other rules apply)
 1. Groupers are used to specify precedence/scope. They are symbolized by the tokens '(' (opening) and ')' (closing), and some expression sits in between them.
 
-# Restrictions
-1. The input can only be either a statement set or an argument.
+2. The input can only be either a statement set or an argument.
