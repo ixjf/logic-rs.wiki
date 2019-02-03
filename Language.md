@@ -55,11 +55,11 @@ The following rules are based off the book but not fully from it:
 
 7. The four connectives from PL ('&', '~', '∨', and '⊃') can take left and right conjunctions of any statement or predicate type. When both left and right conjuncts are statements, the resulting formula is a statement. When both left and right conjuncts are predicates, the resulting formula is a compound predicate.
 
-8. Both simple predicates and compound predicates are well-formed formulas.
+8. Both simple predicates and compound predicates are well-formed formulas. Simple predicates are atomic formulas, while compound predicates are compound formulas.
 
-9. An existential quantifier statement is a kind of statement which is symbolized by the symbol '∃' (backwards 'E'), followed by a formula, either atomic or compound. Parentheses are optional around the quantifier + variable, as in '(∃x)', but not '(∃)x' or '∃(x)'.
+9. An existential quantifier statement is a kind of statement which is symbolized by the symbol '∃' (backwards 'E'), followed by a formula, either atomic or compound. Parentheses are optional around the quantifier + variable, as in '(∃x)', although not '(∃)x' or '∃(x)'.
 
-10. An universal quantifier statement is a kind of statement which is symbolized by the symbol '∀' (upside-down 'A'), followed by a formula, either atomic or compound. Parentheses are optional around the quantifier + variable, as in '(∀x)', but not '(∀)x' or '∀(x)'.
+10. An universal quantifier statement is a kind of statement which is symbolized by the symbol '∀' (upside-down 'A'), followed by a formula, either atomic or compound. Parentheses are optional around the quantifier + variable, as in '(∀x)', although not '(∀)x' or '∀(x)'.
 
 11. Both existential and universal quantifier statements are kinds of complex statements.
 
