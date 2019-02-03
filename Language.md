@@ -14,7 +14,7 @@ The following rules are based off the book but not fully from it:
 
 5. A compound formula is any formula which connects atomic formulas via the logical connectives below.
 ##
-6. Groupers are used to specify precedence/scope. They are symbolized by the tokens '(' (opening) and ')' (closing), and some expression sits in between them.
+6. Groupers are used to specify precedence/scope. They are symbolized by the tokens '(' (opening) and ')' (closing), and some expression sits in between them. There can be as many levels of groupers as required.
 
 7. White spaces/return are allowed between any token, except in between component tokens of atomic formulas or terms.
 
@@ -45,17 +45,17 @@ The following rules are based off the book but not fully from it:
 
 2. Singular terms are terms.
 
-3. Property predicates are symbolized by capital letters superscripted with the numeral '1' (the degree of the predicate), as in 'A<sup>1</sup>', 'B<sup>1</sup>', 'C<sup>1</sup>',...,'Z<sup>1</sup>'. These can also be subscripted, as in 'A<sub>1</sub><sup>1</sup>', 'A<sub>2</sub><sup>1</sup>', 'B<sub>n</sub><sup>1</sup>'. Each different combination of letter/subscript with degree one is an instantiation of a property predicate, and thus a single token. If multiple tokens of the same combination appear, it is assumed that it is meant to be the same type.
+3. Property predicates are symbolized by capital letters superscripted with the numeral '1' (the degree of the predicate), as in 'A<sup>1</sup>', 'B<sup>1</sup>', 'C<sup>1</sup>',...,'Z<sup>1</sup>'. These can also be subscripted, as in 'A<sub>1</sub><sup>1</sup>', 'A<sub>2</sub><sup>1</sup>', 'B<sub>n</sub><sup>1</sup>'. Each different combination of letter/subscript with degree one is an instantiation of a property predicate, and thus a single token. If multiple tokens of the same combination appear, it is assumed that it is meant to be the same type. Parentheses are optional around property predicates.
 
 4. Property predicates can be followed by a single token of a singular term type, without any spaces between them, as in 'A<sup>1</sup>b', where 'A<sup>1</sup>' is a property predicate and 'b' is a token of a singular term type, forming singular subject-predicate statements. Such expressions are atomic formulas.
 
-5. Singular subject-predicate statements are a kind of simple statement.
+5. Singular subject-predicate statements are a kind of simple statement. Because they are a kind of simple statement, the rule of optional parentheses around them also applies.
 
 6. Predicates can be either simple or compound. A simple predicate is simply a property predicate. A compound predicate is composed of other predicates joined together by one or more of the four connectives from PL: '&', '~', '∨', and '⊃', as in '(P<sup>1</sup> & M<sup>1</sup>)'. Because the four connectives from PL only worked with statements, it begs for 7.
 
-7. When any one of the four connectives from PL ('&', '~', '∨', and '⊃') are used in the case specified in 6. (forming a compound predicate), the resulting expression is not a statement but a predicate, and hence, holds no truth-value. The meaning of the connective holds only when considered in a quantifier statement.
+7. The four connectives from PL ('&', '~', '∨', and '⊃') can take left and right conjunctions of any statement or predicate type. When both left and right conjuncts are statements, the resulting formula is a statement. When both left and right conjuncts are predicates, the resulting formula is a compound predicate.
 
-8. Both simple predicates with terms attached and compound predicates are well-formed formulas.
+8. Both simple predicates and compound predicates are well-formed formulas.
 
 9. An existential quantifier statement is a kind of statement which is symbolized by the symbol '∃' (backwards 'E'), followed by a formula, either atomic or compound. Parentheses are optional around the quantifier + variable, as in '(∃x)', but not '(∃)x' or '∃(x)'.
 
@@ -64,15 +64,15 @@ The following rules are based off the book but not fully from it:
 11. Both existential and universal quantifier statements are kinds of complex statements.
 
 ## Relational Predicate Logic Grammar (all rules of PPL apply except where explicitly said otherwise)
-1. Simple predicates, namely property predicates, are extended to work with any degree >=1. They are symbolized as 'A<sup>n</sup>', 'B<sup>n</sup>', and so on, where 'n' is the degree of the predicate. All other rules still apply (namely, rule 4 and rule 3 from PPL grammar with the exceptions from here). Each different combination of letter/subscript/degree is an instantiation of a different simple predicate type. Simple predicates can be bound or unbound. If they're bound, they form a statement. If they're not, then they have at least one place that is either empty or bound to a variable. Bound predicates are atomic formulas, and also singular statements (by the rule 4 from PPL).
+1. Simple predicates, namely property predicates, are extended to work with any degree >=1. They are symbolized as 'A<sup>n</sup>', 'B<sup>n</sup>', and so on, where 'n' is the degree of the predicate, which denotes the number of terms attached - it must always coincide with the number of terms attached. All other rules still apply (namely, rule 4 and rule 3 from PPL grammar with the exceptions from here). Each different combination of letter/subscript/degree is an instantiation of a different simple predicate type. Simple predicates can be bound or unbound. If they're bound, they form a statement (all terms are singular terms). If they're not, then they have at least one place that is bound to a variable. Bound predicates are atomic formulas, and also singular statements (by the rule 4 from PPL).
 
-2. The set of tokens of terms that appear attached to predicates is always interpreted in the same order.
+2. The set of tokens of terms that appear attached to simple predicates is always interpreted in the same order.
 
 3. A variable is symbolized by a single lower case letter from 'x' to 'z', and can be subscripted as well, as in 'x<sub>1</sub>', 'y<sub>2</sub>', etc.
 
 4. Variables are terms.
 
-5. Quantifiers must always bind to a variable, and from that it follows that the subject of a quantifier statement (the predicate) must bind to a variable as well (a simple predicate that binds only to singular terms forms a statement, but the subject of a quantifier must be a predicate; compound predicates, as well, can't be formed out of statements).
+5. Quantifiers must always bind to a variable.
 
 6. A variable that is already bound to a quantifier cannot be bound to another quantifier in the same scope, for example, where there are nested quantifiers.
 
