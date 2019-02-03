@@ -13,24 +13,24 @@ The following rules are based off the book but not fully from it:
 4. The instantiation of a symbol is the symbol itself.
 
 5. A compound formula is any formula which connects atomic formulas via the logical connectives below.
-
+##
 6. White spaces/return are allowed between any token, except in between component tokens of atomic formulas or terms.
 
 7. A statement set is delimited by curly brackets: '{' (opening) and '}' (closing). Between each bracket, there can be one or more statements separated by a comma ','.
 
 8. An argument is composed of one or more premises (a statement), each separated from the other by a comma ',', and a conclusion (also a statement), indicated by the token '∴' (therefore). The conclusion must follow after the premises. There is no comma between the last premise and the conclusion.
-##
-9. A simple statement is a kind of statement which is symbolized by a single capital block letter from the alphabet ('A', 'B', 'C', 'D',...,'Z'), with the option of adding a subscript to them, as in 'A<sub>1</sub>', 'A<sub>2</sub>',...,'A<sub>n</sub>' (only positive integers are allowed as subscripts; leading zeros are not allowed). Each different combination of letter/subscript is an instantiation of a simple statement, and thus a single token. If multiple tokens of the same combination appear, it is assumed that it is meant to be the same type.
 
-10. A logical conjunction is a kind of statement which is symbolized by the connective '&' (the ampersand). It takes two conjuncts, one on each side of the symbol, which must both be statements. That is, if α and β are statements, then so is '(α & β)'.
+9. A simple statement is a kind of statement which is symbolized by a single capital block letter from the alphabet ('A', 'B', 'C', 'D',...,'Z'), with the option of adding a subscript to them, as in 'A<sub>1</sub>', 'A<sub>2</sub>',...,'A<sub>n</sub>' (only positive integers are allowed as subscripts; leading zeros are not allowed). Each different combination of letter/subscript is an instantiation of a simple statement, and thus a single token. If multiple tokens of the same combination appear, it is assumed that it is meant to be the same type. Parentheses are optional around a token of a simple statement.
 
-11. A logical negation is a kind of statement which is symbolized by the connective '~' (the tilde). It takes one conjunct, at the right of the symbol, which must be a statement. That is, if α is a statement, then so is '~α'.
+10. A logical conjunction is a kind of statement which is symbolized by the connective '&' (the ampersand). It takes two conjuncts, one on each side of the symbol, which must both be statements. That is, if α and β are statements, then so is '(α & β)'. Parentheses are required here.
 
-12. A logical disjunction is a kind of statement which is symbolized by the connective '∨' (the vel; kind of incorrectly called wedge throughout the book?). It takes two conjuncts, one on each side of the symbol, which must both be statements. That is, if α and β are statements, then so is '(α ∨ β)'.
+11. A logical negation is a kind of statement which is symbolized by the connective '~' (the tilde). It takes one conjunct, at the right of the symbol, which must be a statement. That is, if α is a statement, then so is '~α'. Parentheses are optional here.
 
-13. A logical conditional is a kind of statement which is symbolized by the connective '⊃' (the horseshoe). It takes two conjuncts, one on each side of the symbol, which must both be statements. That is, if α and β are statements, then so is '(α ⊃ β)'.
+12. A logical disjunction is a kind of statement which is symbolized by the connective '∨' (the vel; kind of incorrectly called wedge throughout the book?). It takes two conjuncts, one on each side of the symbol, which must both be statements. That is, if α and β are statements, then so is '(α ∨ β)'. Parentheses are required here.
 
-14. A statement can have only one main connective (a main connective is such connective that has the widest scope in the statement; connectives are the tokens of symbols that represent each complex statement). In the book, an exception is made to the use of groupers where the resulting expression is unambiguous. Here, I'll allow groupers to be used, but will implement operator precedence as well for readability.
+13. A logical conditional is a kind of statement which is symbolized by the connective '⊃' (the horseshoe). It takes two conjuncts, one on each side of the symbol, which must both be statements. That is, if α and β are statements, then so is '(α ⊃ β)'. Parentheses are required here.
+
+14. A statement can have only one main connective (a main connective is such connective that has the widest scope in the statement; connectives are the tokens of symbols that represent each complex statement). In the book, an exception is made to the use of groupers where the resulting expression is unambiguous. Here, I will only allow parentheses to be omitted when there is no possibility of ambiguity. Unfortunately, unlike in the book, I can't allow groupers sometimes and not allow groupers some other times. I either enforce groupers, or make them optional everywhere and implement operator precendence. Since the goal is to stay as true to the book's grammar as possible, I opted for the former.
 
 15. Only logical conjunctions, logical negations, logical disjunctions, and logical conditionals are complex statements.
 
@@ -55,9 +55,9 @@ The following rules are based off the book but not fully from it:
 
 8. Both simple predicates with terms attached and compound predicates are well-formed formulas.
 
-9. An existential quantifier statement is a kind of statement which is symbolized by the symbol '∃' (backwards 'E'), followed by a formula, either atomic or compound.
+9. An existential quantifier statement is a kind of statement which is symbolized by the symbol '∃' (backwards 'E'), followed by a formula, either atomic or compound. Parentheses are optional around the quantifier + variable, as in '(∃x)', but not '(∃)x' or '∃(x)'.
 
-10. An universal quantifier statement is a kind of statement which is symbolized by the symbol '∀' (upside-down 'A'), followed by a formula, either atomic or compound.
+10. An universal quantifier statement is a kind of statement which is symbolized by the symbol '∀' (upside-down 'A'), followed by a formula, either atomic or compound. Parentheses are optional around the quantifier + variable, as in '(∀x)', but not '(∀)x' or '∀(x)'.
 
 11. Both existential and universal quantifier statements are kinds of complex statements.
 
