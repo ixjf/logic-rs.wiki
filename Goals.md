@@ -1,5 +1,4 @@
-To create an interpreter for RPL that:
+To create an interpreter for RPL that follows as closely as possible the rules of the book "Meaning and Argument: An Introduction To Logic Through Language", by Ernest Lepore & Sam Cumming, such that it:
 * Understands both statement sets and arguments
-* Provides a high-level representation of the input (i.e. statements, their inner conjuncts, predicates, etc.)
-* Provides a (separate from the parser) implementation of the truth tree method that allows creating graphs out of
+* Provides an implementation of the truth tree method
 * Allows checking for consistency of statement sets and formal validity of arguments
