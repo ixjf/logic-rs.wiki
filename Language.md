@@ -79,4 +79,4 @@ The following rules are based off the book but not fully from it:
 This is the syntax for RPL for now.
 
 # Interpreter-specific Grammar (all other rules apply)
-1. The input can only be either a statement set or an argument.
+1. The input can only be either a statement set, an argument, or a single statement.
